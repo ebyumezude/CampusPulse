@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusPulse · NorthBridge University</title>
+<link rel="stylesheet" href="style.css">
+<header><nav><strong><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#115944"/><path d="M4 19h8l4-11 5 20 4-12 2 3h5" fill="none" stroke="#bcf899" stroke-width="2.5"/></svg>CampusPulse</strong><span>NorthBridge University</span><a href="https://github.com/ebyumezude/CampusPulse">GitHub ↗</a></nav></header>
+<main>
+<section><div><small>SIMULATED DAY &nbsp; / &nbsp; 15-MIN INTERVALS</small><h1>Campus overview</h1>
+<label>Time of day <output id="clock"></output><input id="hour" type="range" min="0" max="95" value="57"></label></div>
+<svg id="city" viewBox="0 0 540 210" aria-hidden="true"></svg></section>
+<div id="cards"></div>
+<div class="bar"><h2>Buildings</h2><select aria-label="Filter buildings" id="filter"><option>All buildings</option><option>With alerts</option><option>Normal</option></select><button id="save">Export CSV ↓</button></div>
+<div class="scroll"><table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div>
+<p>Choose a building to see its daily trends. Alerts trigger above 150 people, 28 °C or 120 kWh per interval.</p>
+<details><summary>How are these figures calculated?</summary><p>Each snapshot covers all five buildings at the end of the selected quarter hour. Occupancy is summed, temperature is the unweighted mean and energy is the sum for that interval. The alerts card counts individual readings above their limit. Filters affect the table and export only. All values use a repeatable fictional weekday profile.</p></details>
+</main>
+<dialog><form method="dialog"><button aria-label="Close">✕</button></form><div id="charts"></div></dialog>
+<script src="app.js"></script></html>
