@@ -107,7 +107,7 @@ function CampusOverview({ campus, alerts }) {
           {alerts.slice(0, 8).map(a => {
             const m = METRICS[a.event_type];
             return (
-              <div key={`${a.building_id}-${a.timestamp}`} className="alert-row">
+              <div key={a.event_id} className="alert-row">
                 <span className="danger">●</span>
                 <span>{new Date(a.timestamp).toLocaleTimeString()}</span>
                 <strong>{a.building_id}</strong>
